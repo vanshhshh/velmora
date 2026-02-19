@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f5f3ef;
+  --charcoal: #1a1a1a;
+  --muted-gold: #c2a25a;
+  --soft-shadow: rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--cream);
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-body antialiased;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+    letter-spacing: 0.08em;
+    line-height: 0.98;
+  }
+
+  p {
+    font-weight: 300;
+  }
+
+  ::selection {
+    background: rgba(194, 162, 90, 0.24);
+  }
+}
+
+@layer components {
+  .layout-shell {
+    @apply mx-auto w-full max-w-[1480px] px-6 md:px-12;
+  }
+
+  .section-cinematic {
+    @apply relative isolate min-h-screen overflow-hidden;
+  }
+
+  .section-canvas {
+    @apply relative isolate min-h-screen;
+  }
+
+  .section-space {
+    @apply py-20 md:py-24;
+  }
+
+  .section-canvas-light {
+    @apply bg-cream text-charcoal;
+  }
+
+  .section-canvas-dark {
+    @apply bg-charcoal text-cream;
+  }
+
+  .hero-cinematic {
+    @apply min-h-screen;
+  }
+
+  .section-caption {
+    @apply text-[10px] uppercase tracking-[0.24em] md:text-[11px];
+  }
+
+  .editorial-title {
+    font-size: clamp(2.2rem, 6.8vw, 6.9rem);
+  }
+
+  .motion-reveal {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition-property: opacity, transform;
+    transition-duration: 800ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .motion-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .cinematic-image {
+    filter: saturate(0.72) contrast(0.94) brightness(0.9) sepia(0.08);
+    transition: transform 900ms ease-out;
+  }
+
+  .vignette-overlay {
+    background: radial-gradient(circle, transparent 48%, rgba(0, 0, 0, 0.44) 100%);
+    pointer-events: none;
+  }
+
+  .grain-overlay {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+    opacity: 0.03;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  .soft-edge-shadow {
+    box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.24);
+    pointer-events: none;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center border border-muted-gold bg-transparent px-6 py-3 text-[10px] uppercase tracking-[0.22em] transition-all duration-700 ease-out;
+  }
+
+  .btn-outline-gold:hover {
+    background: rgba(194, 162, 90, 0.14);
+  }
+
+  .btn-outline-gold-muted {
+    @apply inline-flex items-center justify-center border border-muted-gold/50 bg-transparent px-6 py-3 text-[10px] uppercase tracking-[0.22em] transition-all duration-700 ease-out;
+  }
+
+  .btn-outline-gold-muted:hover {
+    background: rgba(194, 162, 90, 0.1);
+  }
+
+  .spec-pill {
+    @apply border border-cream/35 px-3 py-2;
+    backdrop-filter: blur(3px);
+  }
+
+  .spec-pill-light {
+    @apply border-charcoal/15;
+  }
+
+  .nav-link-editorial {
+    @apply relative text-[10px] uppercase tracking-[0.22em] text-charcoal/70 transition-colors duration-700;
+  }
+
+  .nav-link-editorial::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: var(--muted-gold);
+    transition: width 700ms ease-out;
+  }
+
+  .nav-link-editorial:hover,
+  .nav-link-editorial.is-active {
+    @apply text-charcoal;
+  }
+
+  .nav-link-editorial:hover::after,
+  .nav-link-editorial.is-active::after {
+    width: 100%;
+  }
+
+  .nav-link-editorial.is-light {
+    color: rgba(245, 243, 239, 0.82);
+  }
+
+  .nav-link-editorial.is-light:hover,
+  .nav-link-editorial.is-light.is-active {
+    color: rgba(245, 243, 239, 1);
+  }
+
+  .filter-field {
+    @apply flex flex-col gap-2 border border-charcoal/15 bg-white/65 px-4 py-4 text-[10px] uppercase tracking-[0.22em] text-charcoal/55 backdrop-blur-sm;
+  }
+
+  .filter-field input,
+  .filter-field select {
+    @apply border border-charcoal/15 bg-transparent px-3 py-3 text-sm font-light tracking-normal text-charcoal outline-none transition-colors duration-500;
+  }
+
+  .filter-field input:focus,
+  .filter-field select:focus {
+    @apply border-muted-gold;
+  }
+
+  .input-editorial {
+    @apply w-full border border-charcoal/20 bg-white/75 px-4 py-3 text-sm font-light text-charcoal outline-none transition-colors duration-500;
+  }
+
+  .input-editorial::placeholder {
+    color: rgba(26, 26, 26, 0.45);
+  }
+
+  .input-editorial:focus {
+    @apply border-muted-gold;
+  }
+}
